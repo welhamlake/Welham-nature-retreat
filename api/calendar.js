@@ -532,7 +532,21 @@ function showDetails(date) {
         }) + ' (UK time)'
       );
     }
+if (String(b.status).toLowerCase() === 'pending') {
+  addOwnerForm(
+    div, b,
+    'approve_booking',
+    'Approve Booking',
+    'Approve and send payment instructions for'
+  );
 
+  addOwnerForm(
+    div, b,
+    'decline_booking',
+    'Decline Booking',
+    'Decline and release the dates for'
+  );
+}
     if (['pending', 'approved', 'confirmed', 'paid'].includes(b.status)) {
       const editLink = document.createElement('a');
       editLink.href = '/api/booking-edit?reference=' +
